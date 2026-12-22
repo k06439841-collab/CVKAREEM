@@ -1,196 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Kareem Hesham's front-end projects and works.">
-<title>My Works | Kareem Hesham</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#000000">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Kareem Hesham's front-end projects and works." />
+    <title>My Works | Kareem Hesham</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Kareem Hesham" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="My Works | Kareem Hesham" />
+    <meta property="og:description" content="Kareem Hesham's front-end projects and works." />
+    <meta property="og:image" content="work-portfolio.jpeg" />
+    <meta property="og:url" content="myworks.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .page-header { text-align: center; padding: 135px 20px 36px; }
+      .page-header p { color: #aaa; font-size: 16px; }
+      .works-container { margin-bottom: 70px; }
+    </style>
+  </head>
+  <body>
+    <div class="bg"></div>
+    <canvas id="particles"></canvas>
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
 
-<meta property="og:type" content="website">
-<meta property="og:title" content="My Works | Kareem Hesham">
-<meta property="og:description" content="Kareem Hesham's front-end projects and works.">
-<meta property="og:image" content="work-portfolio.jpeg">
-<meta property="og:url" content="myworks.html">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="My Works | Kareem Hesham">
-<meta name="twitter:description" content="Kareem Hesham's front-end projects and works.">
-<meta name="twitter:image" content="work-portfolio.jpeg">
-<link rel="preload" as="image" href="work-portfolio.jpeg">
+    <header><nav class="navbar navbar-expand-lg navbar-dark cinematic-nav fixed-top">
+  <div class="container">
+    <a class="navbar-brand k-brand" href="index.html">
+      <span class="k-logo">K</span>
+      <span class="k-text">KAREEM HESHAM</span>
+    </a>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
-<style>
-body {
-    background: #0f0f0f;
-    color: #fff;
-    font-family: Arial, sans-serif;
-}
-
-.header {
-    text-align: center;
-    padding: 60px 20px 30px;
-}
-
-.header h1 {
-    font-size: 40px;
-    font-weight: bold;
-}
-
-.header p {
-    color: #aaa;
-}
-
-header{
-    margin-top: 10rem;
-}
-
-.container{
-    margin-top: 50px;
-}
-</style>
-</head>
-
-<body>
-
-<div class="bg"></div>
-<canvas id="particles"></canvas>
-
-<div class="cursor-dot"></div>
-<div class="cursor-ring"></div>
-
-<header>
-<nav class="navbar navbar-expand-lg navbar-dark cinematic-nav fixed-top">
-
-<div class="container">
-
-<a class="navbar-brand k-brand" href="index.html">
-<span class="k-logo">K</span>
-<span class="k-text">KAREEM HESHAM</span>
-</a>
-
-<button class="navbar-toggler" type="button"
-data-bs-toggle="collapse"
-data-bs-target="#nav">
-
-<span class="navbar-toggler-icon"></span>
-
-</button>
-
-<div class="collapse navbar-collapse" id="nav">
-
-<ul class="navbar-nav ms-auto">
-
-<li class="nav-item">
-<a class="nav-link nav-glow" href="index.html" data-i18n="nav.home">HOME</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link nav-glow" href="about.html" data-i18n="nav.about">ABOUT</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link nav-glow" href="story.html" data-i18n="nav.story">STORY</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link nav-glow" href="skills.html" data-i18n="nav.skills">SKILLS</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link nav-glow active" href="myworks.html" data-i18n="nav.works">MY WORKS</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link nav-glow" href="media.htm" data-i18n="nav.media">MEDIA | call me</a>
-</li>
-
-
-<li class="nav-item nav-utils">
-<a class="nav-icon-btn" href="cv.pdf" download title="Download CV" data-i18n-title="cv.download"><i class="bi bi-download"></i></a>
-<a class="nav-icon-btn" href="https://github.com/k06439841-collab" target="_blank" rel="noopener" title="GitHub"><i class="bi bi-github"></i></a>
-<button type="button" class="nav-icon-btn" id="glowToggle" title="Toggle glow intensity" data-i18n-title="glow.toggle"><i class="bi bi-brightness-high"></i></button>
-<button type="button" class="nav-icon-btn" id="soundToggle" title="Toggle click sound" data-i18n-title="sound.toggle"><i class="bi bi-volume-mute"></i></button>
-<button type="button" class="nav-icon-btn lang-toggle-btn" id="langToggle" title="Switch language"><i class="bi bi-translate"></i><span id="langLabel">EN</span></button>
-</li>
-
-</ul>
-
-</div>
-
-</div>
-
-</nav>
-</header>
-
-<div class="container">
-    <div class="row g-4">
-
-        <!-- الكارد الأول -->
-        <div class="col-md-4">
-            <div class="work-card reveal">
-                <img src="work-portfolio.jpeg" alt="Portfolio project screenshot">
-                <div class="content">
-                    <h5 data-i18n="works.card1.title">Portfolio</h5>
-                    <p data-i18n="works.card1.desc">Professional personal portfolio design</p>
-                    <a href="index.html" class="btn-view" target="_blank" data-i18n="works.viewProject">
-                        View Project
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- الكارد الثاني -->
-        <div class="col-md-4">
-            <div class="work-card reveal">
-                <img src="work-portfolio.jpeg" alt="Landing page project screenshot">
-                <div class="content">
-                    <h5 data-i18n="works.card2.title">Landing Page</h5>
-                    <p data-i18n="works.card2.desc">Landing Page</p>
-                    <a href="https://k06439841-collab.github.io/-Landing-Page/"
-                       class="btn-view"
-                       target="_blank" data-i18n="works.viewProject">
-                        View Project
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- الكارد الثالث -->
-        <div class="col-md-4">
-            <div class="work-card reveal">
-                <img src="work-dashboard.png" alt="Caffe Firouz project screenshot">
-                <div class="content">
-                    <h5 data-i18n="works.card3.title">Project 3</h5>
-                    <p data-i18n="works.card3.desc">Caffe Firouz</p>
-                    <a href="./fairuz_cafe_fixed/index.html" class="btn-view" target="_blank" data-i18n="works.viewProject">
-                        View Project
-                    </a>
-                </div>
-            </div>
-        </div>
-
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link nav-glow" href="index.html" data-i18n="nav.home">HOME</a></li><li class="nav-item"><a class="nav-link nav-glow" href="about.html" data-i18n="nav.about">ABOUT</a></li><li class="nav-item"><a class="nav-link nav-glow" href="story.html" data-i18n="nav.story">STORY</a></li><li class="nav-item"><a class="nav-link nav-glow" href="skills.html" data-i18n="nav.skills">SKILLS</a></li><li class="nav-item"><a class="nav-link nav-glow active" href="myworks.html" data-i18n="nav.works">MY WORKS</a></li><li class="nav-item"><a class="nav-link nav-glow" href="media.htm" data-i18n="nav.media">MEDIA | call me</a></li>
+        <li class="nav-item nav-utils">
+          <a class="nav-icon-btn" href="cv.pdf" download title="Download CV" data-i18n-title="cv.download"><i class="bi bi-download"></i></a>
+          <a class="nav-icon-btn" href="https://github.com/k06439841-collab" target="_blank" rel="noopener" title="GitHub"><i class="bi bi-github"></i></a>
+          <a class="nav-icon-btn" href="settings.html" title="Settings" data-i18n-title="nav.settings"><i class="bi bi-gear"></i></a>
+        </li>
+      </ul>
     </div>
-</div>
+  </div>
+</nav></header>
 
-<footer>
-© 2026 Kareem Hesham — All Rights Reserved
-</footer>
+    <section class="page-header">
+      <h1 class="section-title mb-2" data-i18n="works.title">MY WORKS</h1>
+      <p data-i18n="works.subtitle">Selected projects &amp; live builds</p>
+    </section>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>window.KH_PAGE = "works";</script>
-<script src="i18n.js"></script>
-<script src="java.js"></script>
+    <div class="container works-container">
+      <div class="row g-4 justify-content-center" id="worksGrid"></div>
+    </div>
 
+    <footer>© 2026 Kareem Hesham — All Rights Reserved</footer>
 
-<div class="bat-signal" id="batSignal">
-<img src="batman-logo.svg" alt="Batman signal">
-<p>YOU FOUND THE SIGNAL</p>
-</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>window.KH_PAGE = "works";</script>
+    <script src="cms-data.js"></script>
+    <script src="cms.js"></script>
+    <script src="i18n.js"></script>
+    <script src="java.js"></script>
+    <script>
+      function renderWorks() {
+        const grid = document.getElementById("worksGrid");
+        const data = KH_CMS.load();
+        const label = KH.currentLang === "ar" ? "عرض المشروع" : "View Project";
+        if (!data.projects.length) {
+          grid.innerHTML = `<div class="col-12 text-center text-secondary py-5">${KH.currentLang === "ar" ? "لا توجد مشاريع مضافة بعد." : "No projects published yet."}</div>`;
+          return;
+        }
+        grid.innerHTML = data.projects.map(p => {
+          const tagsHtml = (p.tags || []).map(t => `<span class="work-tag">${KH_CMS.escapeHtml(t)}</span>`).join("");
+          const safeUrl = p.url || "#";
+          const isExternal = /^https?:\/\//i.test(safeUrl);
+          return `
+            <div class="col-md-6 col-lg-4">
+              <div class="work-card reveal active">
+                <div class="work-img-wrap">
+                  <img src="${p.image || "work-portfolio.jpeg"}" alt="${KH_CMS.escapeHtml(p.title)}" />
+                </div>
+                <div class="content">
+                  <h5>${KH_CMS.escapeHtml(p.title)}</h5>
+                  <p>${KH_CMS.escapeHtml(p.desc || "")}</p>
+                  <div class="work-tags">${tagsHtml}</div>
+                  <a href="${KH_CMS.escapeHtml(safeUrl)}" class="btn-view" ${isExternal ? 'target="_blank" rel="noopener"' : ""}>
+                    <span>${label}</span>
+                    <i class="bi bi-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+      renderWorks();
+      document.addEventListener("kh:lang-changed", renderWorks);
+    </script>
 
-</body>
+    <div class="bat-signal" id="batSignal"><img src="batman-logo.svg" alt="Batman signal" /><p>YOU FOUND THE SIGNAL</p></div>
+  </body>
 </html>

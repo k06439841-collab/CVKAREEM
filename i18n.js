@@ -1,22 +1,19 @@
 /* =========================================================
-   LANGUAGE TOGGLE (English / Arabic)
-   - English is the default language shown on first visit.
-   - Choice is remembered in localStorage across pages.
-   - Translates every element with [data-i18n],
-     [data-i18n-title] and [data-i18n-placeholder].
-   - Also swaps the <title> and flips dir=rtl/ltr.
+   LANGUAGE ENGINE (English / Arabic)
 ========================================================= */
 
 window.KH = window.KH || {};
 KH.currentLang = "en";
 
 const KH_TITLES = {
-    home:   { en: "Kareem Hesham | Cinematic Portfolio", ar: "كريم هشام | بورتفوليو سينمائي" },
-    about:  { en: "Kareem Hesham | About",                ar: "كريم هشام | نبذة عني" },
-    story:  { en: "Story | Kareem Hesham",                 ar: "القصة | كريم هشام" },
-    skills: { en: "Skills | Kareem Hesham",                ar: "المهارات | كريم هشام" },
-    works:  { en: "My Works | Kareem Hesham",              ar: "أعمالي | كريم هشام" },
-    media:  { en: "Contact | Kareem Hesham",               ar: "تواصل | كريم هشام" }
+    home:     { en: "Kareem Hesham | Cinematic Portfolio", ar: "كريم هشام | بورتفوليو سينمائي" },
+    about:    { en: "Kareem Hesham | About",                ar: "كريم هشام | نبذة عني" },
+    story:    { en: "Story | Kareem Hesham",                 ar: "القصة | كريم هشام" },
+    skills:   { en: "Skills | Kareem Hesham",                ar: "المهارات | كريم هشام" },
+    works:    { en: "My Works | Kareem Hesham",              ar: "أعمالي | كريم هشام" },
+    media:    { en: "Contact | Kareem Hesham",               ar: "تواصل | كريم هشام" },
+    settings: { en: "Settings | Kareem Hesham",              ar: "الإعدادات | كريم هشام" },
+    admin:    { en: "Admin Panel | Kareem Hesham",           ar: "لوحة الإدارة | كريم هشام" }
 };
 
 const KH_TRANSLATIONS = {
@@ -27,10 +24,8 @@ const KH_TRANSLATIONS = {
         "nav.skills": "SKILLS",
         "nav.works": "MY WORKS",
         "nav.media": "MEDIA | call me",
+        "nav.settings": "Settings",
         "cv.download": "Download CV",
-        "glow.toggle": "Toggle glow intensity",
-        "sound.toggle": "Toggle click sound",
-        "lang.toggle": "Switch language",
 
         "hero.role": "Creative Front-End Developer",
         "hero.subtitle": "Building cinematic web experiences with futuristic animations and modern UI systems.",
@@ -47,6 +42,7 @@ const KH_TRANSLATIONS = {
         "about.p2": "I focus on blending design, animation, and performance to build immersive digital interfaces that feel alive.",
         "about.p3": "My goal is to turn simple ideas into powerful visual experiences that leave impact.",
         "about.cta": "View My Skills",
+        "about.meta": "Sohag, Egypt • Open for Freelance & Remote",
 
         "story.title": "THE STORY",
         "story.heading": "From Passion To Digital Art",
@@ -63,12 +59,8 @@ const KH_TRANSLATIONS = {
         "skills.anim.title": "Animations",
         "skills.anim.desc": "Creative motion effects, hover systems and interactive visuals.",
 
-        "works.card1.title": "Portfolio",
-        "works.card1.desc": "Professional personal portfolio design",
-        "works.card2.title": "Landing Page",
-        "works.card2.desc": "Landing Page",
-        "works.card3.title": "Project 3",
-        "works.card3.desc": "Caffe Firouz",
+        "works.title": "MY WORKS",
+        "works.subtitle": "Selected projects & live builds",
         "works.viewProject": "View Project",
 
         "media.title": "Contact",
@@ -77,7 +69,21 @@ const KH_TRANSLATIONS = {
         "media.email": "Your Email",
         "media.subject": "Subject",
         "media.message": "Your Message",
-        "media.send": "Send via WhatsApp"
+        "media.send": "Send via WhatsApp",
+        "media.copyEmail": "Copy Email",
+
+        "settings.title": "SETTINGS",
+        "settings.subtitle": "Choose your language or replay the intro experience",
+        "settings.langTitle": "Language",
+        "settings.langDesc": "Switch interface language and layout direction (LTR / RTL).",
+        "settings.introTitle": "Intro Experience",
+        "settings.introDesc": "Watch the Batman splash intro again on the home page.",
+        "settings.replayIntro": "Replay Intro",
+        "settings.pwaTitle": "Install as App (PWA)",
+        "settings.pwaDesc": "Add Kareem Hesham's portfolio to your home screen for quick, app-like offline access.",
+        "settings.pwaBtn": "Install App",
+        "settings.pwaInstalled": "App is already installed",
+        "settings.pwaIosHint": "On iPhone/iPad: tap Share (↑) then \"Add to Home Screen\"."
     },
     ar: {
         "nav.home": "الرئيسية",
@@ -86,10 +92,8 @@ const KH_TRANSLATIONS = {
         "nav.skills": "المهارات",
         "nav.works": "أعمالي",
         "nav.media": "تواصل | اتصل بي",
+        "nav.settings": "الإعدادات",
         "cv.download": "تحميل السيرة الذاتية",
-        "glow.toggle": "تبديل شدة الإضاءة",
-        "sound.toggle": "تبديل صوت الضغط",
-        "lang.toggle": "تغيير اللغة",
 
         "hero.role": "مطوّر واجهات أمامية إبداعي",
         "hero.subtitle": "أبني تجارب ويب سينمائية بحركات مستقبلية وأنظمة واجهات حديثة.",
@@ -106,6 +110,7 @@ const KH_TRANSLATIONS = {
         "about.p2": "أركّز على الدمج بين التصميم والحركة والأداء لبناء واجهات رقمية غامرة تبدو حيّة.",
         "about.p3": "هدفي هو تحويل الأفكار البسيطة إلى تجارب بصرية قوية تترك أثرًا.",
         "about.cta": "شاهد مهاراتي",
+        "about.meta": "سوهاج، مصر • متاح للعمل الحر وعن بُعد",
 
         "story.title": "القصة",
         "story.heading": "من الشغف إلى الفن الرقمي",
@@ -122,12 +127,8 @@ const KH_TRANSLATIONS = {
         "skills.anim.title": "الحركات والتأثيرات",
         "skills.anim.desc": "تأثيرات حركة إبداعية وأنظمة تفاعل ومرئيات جذابة.",
 
-        "works.card1.title": "بورتفوليو",
-        "works.card1.desc": "تصميم بورتفوليو شخصي احترافي",
-        "works.card2.title": "لاندينج بيدج",
-        "works.card2.desc": "صفحة هبوط",
-        "works.card3.title": "المشروع الثالث",
-        "works.card3.desc": "كافيه فيروز",
+        "works.title": "أعمالي",
+        "works.subtitle": "المشاريع المختارة والروابط المباشرة",
         "works.viewProject": "عرض المشروع",
 
         "media.title": "تواصل",
@@ -136,69 +137,65 @@ const KH_TRANSLATIONS = {
         "media.email": "بريدك الإلكتروني",
         "media.subject": "الموضوع",
         "media.message": "رسالتك",
-        "media.send": "إرسال عبر واتساب"
+        "media.send": "إرسال عبر واتساب",
+        "media.copyEmail": "نسخ الإيميل",
+
+        "settings.title": "الإعدادات",
+        "settings.subtitle": "اختر اللغة أو أعد تشغيل شاشة البداية",
+        "settings.langTitle": "اللغة",
+        "settings.langDesc": "التبديل بين العربية والإنجليزية وعكس اتجاه الصفحة تلقائيًا.",
+        "settings.introTitle": "شاشة البداية (الإنترو)",
+        "settings.introDesc": "إعادة تشغيل شاشة بداية باتمان عند العودة للرئيسية.",
+        "settings.replayIntro": "إعادة تشغيل الإنترو",
+        "settings.pwaTitle": "تثبيت الموقع كتطبيق (PWA)",
+        "settings.pwaDesc": "أضف البورتفوليو للشاشة الرئيسية لفتحه سريعًا كتطبيق وبدون إنترنت.",
+        "settings.pwaBtn": "تثبيت التطبيق",
+        "settings.pwaInstalled": "التطبيق مثبّت بالفعل",
+        "settings.pwaIosHint": "على الآيفون: اضغط زر المشاركة (↑) ثم اختر «إضافة إلى الشاشة الرئيسية»."
     }
 };
 
 function khApplyLanguage(lang) {
-
-    KH.currentLang = lang;
-
-    const dict = KH_TRANSLATIONS[lang] || KH_TRANSLATIONS.en;
+    KH.currentLang = lang === "ar" ? "ar" : "en";
+    const dict = KH_TRANSLATIONS[KH.currentLang] || KH_TRANSLATIONS.en;
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         if (dict[key] !== undefined) el.textContent = dict[key];
     });
-
     document.querySelectorAll("[data-i18n-title]").forEach((el) => {
         const key = el.getAttribute("data-i18n-title");
         if (dict[key] !== undefined) el.setAttribute("title", dict[key]);
     });
-
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
         const key = el.getAttribute("data-i18n-placeholder");
         if (dict[key] !== undefined) el.setAttribute("placeholder", dict[key]);
     });
 
-    const langBtn = document.getElementById("langToggle");
-    const langLabel = document.getElementById("langLabel");
-    if (langLabel) langLabel.textContent = lang === "ar" ? "AR" : "EN";
-    if (langBtn) {
-        langBtn.setAttribute("title", dict["lang.toggle"] || "Switch language");
-        langBtn.setAttribute("aria-label", dict["lang.toggle"] || "Switch language");
-    }
-
-    document.documentElement.setAttribute("lang", lang === "ar" ? "ar" : "en");
-    document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-    document.body.classList.toggle("lang-ar", lang === "ar");
+    document.documentElement.setAttribute("lang", KH.currentLang);
+    document.documentElement.setAttribute("dir", KH.currentLang === "ar" ? "rtl" : "ltr");
+    document.body.classList.toggle("lang-ar", KH.currentLang === "ar");
 
     if (window.KH_PAGE && KH_TITLES[window.KH_PAGE]) {
-        document.title = KH_TITLES[window.KH_PAGE][lang] || KH_TITLES[window.KH_PAGE].en;
+        document.title = KH_TITLES[window.KH_PAGE][KH.currentLang] || KH_TITLES[window.KH_PAGE].en;
     }
+
+    document.dispatchEvent(new CustomEvent("kh:lang-changed", { detail: { lang: KH.currentLang } }));
 }
 
-function initLangToggle() {
+window.khSetLanguage = function (lang) {
+    const next = lang === "ar" ? "ar" : "en";
+    localStorage.setItem("kh_lang", next);
+    khApplyLanguage(next);
+};
 
-    // English is the default the very first time a visitor lands on the
-    // site — we only honor a previously saved choice after that.
+function initLangEngine() {
     const saved = localStorage.getItem("kh_lang");
-    const initial = saved === "ar" ? "ar" : "en";
-
-    khApplyLanguage(initial);
-
-    const btn = document.getElementById("langToggle");
-    if (!btn) return;
-
-    btn.addEventListener("click", () => {
-        const next = KH.currentLang === "ar" ? "en" : "ar";
-        localStorage.setItem("kh_lang", next);
-        khApplyLanguage(next);
-    });
+    khApplyLanguage(saved === "ar" ? "ar" : "en");
 }
 
 if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initLangToggle);
+    document.addEventListener("DOMContentLoaded", initLangEngine);
 } else {
-    initLangToggle();
+    initLangEngine();
 }

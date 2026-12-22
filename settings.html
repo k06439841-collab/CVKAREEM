@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Portfolio Settings — Language & Intro Experience." />
+    <title>Settings | Kareem Hesham</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Kareem Hesham" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .settings-wrap { padding: 135px 16px 80px; max-width: 720px; margin: 0 auto; }
+      .setting-card {
+        background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.025));
+        border: 1px solid rgba(255,255,255,.1);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+        border-radius: 22px;
+        padding: 28px;
+        margin-bottom: 22px;
+      }
+      .setting-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+      .setting-head i { font-size: 22px; opacity: .9; }
+      .setting-head h4 { margin: 0; font-size: 20px; font-weight: 700; }
+      .setting-desc { color: #aaa; font-size: 14.5px; margin-bottom: 20px; }
+      .seg-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .seg-btn {
+        padding: 13px 16px;
+        border-radius: 14px;
+        border: 1px solid rgba(255,255,255,.16);
+        background: rgba(255,255,255,.04);
+        color: #ddd;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: .25s;
+      }
+      .seg-btn:hover { border-color: rgba(255,255,255,.4); color: #fff; }
+      .seg-btn.active {
+        background: #fff;
+        color: #000;
+        border-color: #fff;
+        box-shadow: 0 0 14px rgba(255,255,255,.32);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg"></div>
+    <canvas id="particles"></canvas>
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <header>
+      <nav class="navbar navbar-expand-lg navbar-dark cinematic-nav fixed-top">
+        <div class="container">
+          <a class="navbar-brand k-brand" href="index.html">
+            <span class="k-logo">K</span>
+            <span class="k-text">KAREEM HESHAM</span>
+          </a>
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+              <li class="nav-item"><a class="nav-link nav-glow" href="index.html" data-i18n="nav.home">HOME</a></li>
+              <li class="nav-item"><a class="nav-link nav-glow" href="about.html" data-i18n="nav.about">ABOUT</a></li>
+              <li class="nav-item"><a class="nav-link nav-glow" href="story.html" data-i18n="nav.story">STORY</a></li>
+              <li class="nav-item"><a class="nav-link nav-glow" href="skills.html" data-i18n="nav.skills">SKILLS</a></li>
+              <li class="nav-item"><a class="nav-link nav-glow" href="myworks.html" data-i18n="nav.works">MY WORKS</a></li>
+              <li class="nav-item"><a class="nav-link nav-glow" href="media.htm" data-i18n="nav.media">MEDIA | call me</a></li>
+              <li class="nav-item nav-utils">
+                <a class="nav-icon-btn" href="cv.pdf" download title="Download CV" data-i18n-title="cv.download"><i class="bi bi-download"></i></a>
+                <a class="nav-icon-btn" href="https://github.com/k06439841-collab" target="_blank" rel="noopener" title="GitHub"><i class="bi bi-github"></i></a>
+                <a class="nav-icon-btn active-toggle" href="settings.html" title="Settings" data-i18n-title="nav.settings"><i class="bi bi-gear"></i></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="settings-wrap">
+      <div class="text-center mb-5">
+        <h1 class="section-title mb-2" data-i18n="settings.title">SETTINGS</h1>
+        <p class="text-secondary" data-i18n="settings.subtitle">Choose your language or replay the intro experience</p>
+      </div>
+
+      <!-- Language -->
+      <div class="setting-card reveal">
+        <div class="setting-head">
+          <i class="bi bi-translate"></i>
+          <h4 data-i18n="settings.langTitle">Language</h4>
+        </div>
+        <p class="setting-desc" data-i18n="settings.langDesc">Switch interface language and layout direction (LTR / RTL).</p>
+        <div class="seg-group">
+          <button type="button" class="seg-btn" id="btnLangEn">English (EN)</button>
+          <button type="button" class="seg-btn" id="btnLangAr">العربية (AR)</button>
+        </div>
+      </div>
+
+      <!-- Intro -->
+      <div class="setting-card reveal">
+        <div class="setting-head">
+          <i class="bi bi-play-circle"></i>
+          <h4 data-i18n="settings.introTitle">Intro Experience</h4>
+        </div>
+        <p class="setting-desc" data-i18n="settings.introDesc">Watch the Batman splash intro again on the home page.</p>
+        <button type="button" class="btn btn-light fw-bold px-4 py-2" id="btnReplayIntro" style="border-radius:12px;">
+          <i class="bi bi-arrow-clockwise me-1"></i>
+          <span data-i18n="settings.replayIntro">Replay Intro</span>
+        </button>
+      </div>
+      <!-- PWA Install -->
+      <div class="setting-card reveal">
+        <div class="setting-head">
+          <i class="bi bi-phone"></i>
+          <h4 data-i18n="settings.pwaTitle">Install as App (PWA)</h4>
+        </div>
+        <p class="setting-desc" data-i18n="settings.pwaDesc">Add Kareem Hesham's portfolio to your home screen for quick, app-like offline access.</p>
+        <button type="button" class="btn btn-light fw-bold px-4 py-2" id="btnInstallPwa" style="border-radius:12px;">
+          <i class="bi bi-download me-1"></i>
+          <span data-i18n="settings.pwaBtn">Install App</span>
+        </button>
+        <p class="text-secondary small mt-3 mb-0" id="pwaStatusNote" style="display:none;"></p>
+      </div>
+    </main>
+
+    <footer>© 2026 Kareem Hesham — All Rights Reserved</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>window.KH_PAGE = "settings";</script>
+    <script src="i18n.js"></script>
+    <script src="java.js"></script>
+    <script>
+      (function () {
+        const btnLangEn = document.getElementById("btnLangEn");
+        const btnLangAr = document.getElementById("btnLangAr");
+
+        function syncUI() {
+          const lang = KH.currentLang;
+          btnLangEn.classList.toggle("active", lang === "en");
+          btnLangAr.classList.toggle("active", lang === "ar");
+        }
+
+        btnLangEn.addEventListener("click", () => {
+          khSetLanguage("en");
+  
+        const btnInstallPwa = document.getElementById("btnInstallPwa");
+        const pwaNote = document.getElementById("pwaStatusNote");
+        if (btnInstallPwa) {
+          btnInstallPwa.addEventListener("click", () => {
+            if (window.khTriggerPwaInstall) {
+              window.khTriggerPwaInstall(pwaNote);
+            }
+          });
+        }
+
+        syncUI();
+          khShowToast("Language set to English");
+        });
+
+        btnLangAr.addEventListener("click", () => {
+          khSetLanguage("ar");
+          syncUI();
+          khShowToast("تم تحويل اللغة إلى العربية");
+        });
+
+        document.getElementById("btnReplayIntro").addEventListener("click", () => {
+          sessionStorage.removeItem("kh_intro_shown");
+          window.location.href = "index.html";
+        });
+
+        syncUI();
+      })();
+    </script>
+
+    <div class="bat-signal" id="batSignal"><img src="batman-logo.svg" alt="Batman signal" /><p>YOU FOUND THE SIGNAL</p></div>
+  </body>
+</html>

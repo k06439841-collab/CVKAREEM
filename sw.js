@@ -1,4 +1,4 @@
-const CACHE_NAME = "kh-portfolio-v1";
+const CACHE_NAME = "kh-portfolio-v12";
 
 const CORE_ASSETS = [
     "./",
@@ -8,18 +8,23 @@ const CORE_ASSETS = [
     "./skills.html",
     "./myworks.html",
     "./media.htm",
+    "./settings.html",
     "./style.css",
     "./about.css",
     "./java.js",
     "./i18n.js",
+    "./cms-data.js",
+    "./cms.js",
     "./hero3d.js",
     "./manifest.json",
     "./cv.pdf",
     "./favicon.svg",
+    "./icon-192.png",
+    "./icon-512.png",
+    "./apple-touch-icon.png",
     "./batman-logo.svg",
-    "./profile.png",
-    "./work-portfolio.jpeg",
-    "./work-dashboard.png"
+    "./profile.jpg",
+    "./work-portfolio.jpeg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -39,7 +44,6 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-    // Only handle same-origin GET requests; let CDN/CDN scripts pass through normally
     if (event.request.method !== "GET" || !event.request.url.startsWith(self.location.origin)) {
         return;
     }
@@ -48,7 +52,10 @@ self.addEventListener("fetch", (event) => {
         caches.match(event.request).then((cached) => {
             const fetchPromise = fetch(event.request)
                 .then((networkResponse) => {
-                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, networkResponse.clone()));
+                    if (networkResponse && networkResponse.ok) {
+                        const clone = networkResponse.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                    }
                     return networkResponse;
                 })
                 .catch(() => cached);
