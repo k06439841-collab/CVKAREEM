@@ -134,7 +134,7 @@ window.KH_CMS_PUBLISHED = {
       "id": "portfolio-main",
       "title": "Portfolio",
       "desc": "Professional personal portfolio design with custom cursor, 3D hero particles, and bilingual RTL support.",
-      "url": "index.html",
+      "url": "https://k06439841-collab.github.io/CVKAREEM/",
       "image": "work-portfolio.jpeg",
       "tags": [
         "HTML5",
@@ -151,7 +151,7 @@ window.KH_CMS_PUBLISHED = {
     "phone": "+20 100 393 5491",
     "github": "github.com/k06439841-collab",
     "instagram": "instagram.com/kareem_hesham115",
-    "website": "k06439841-collab.github.io",
+    "website": "k06439841-collab.github.io/CVKAREEM",
     "journey": [
       {
         "year": "2023",

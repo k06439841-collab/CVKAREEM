@@ -124,7 +124,7 @@ window.KH_CMS = (function () {
                 id: "portfolio-main",
                 title: "Portfolio",
                 desc: "Professional personal portfolio design with custom cursor, 3D hero particles, and bilingual RTL support.",
-                url: "index.html",
+                url: "https://k06439841-collab.github.io/CVKAREEM/",
                 image: "work-portfolio.jpeg",
                 tags: ["HTML5", "CSS3", "Bootstrap 5", "Three.js", "PWA"]
             }
@@ -135,7 +135,7 @@ window.KH_CMS = (function () {
             phone: "+20 100 393 5491",
             github: "github.com/k06439841-collab",
             instagram: "instagram.com/kareem_hesham115",
-            website: "k06439841-collab.github.io",
+            website: "k06439841-collab.github.io/CVKAREEM",
             journey: [
                 { year: "2023", text: "Started learning web development and UI design fundamentals.", textAr: "بدأت تعلم تطوير الويب وأساسيات تصميم الواجهات." },
                 { year: "2024", text: "Built modern websites and improved cinematic animation skills.", textAr: "بنيت مواقع حديثة وطوّرت مهارات الحركة السينمائية." },
@@ -231,6 +231,12 @@ window.KH_CMS = (function () {
         if (!Array.isArray(mergedCvMeta.journey) || !mergedCvMeta.journey.length) {
             mergedCvMeta.journey = base.cvMeta.journey;
         }
+        const mergedProjects = (Array.isArray(src.projects) ? src.projects : base.projects).map((p) => {
+            if (p && p.id === "portfolio-main" && (!p.url || p.url === "index.html")) {
+                return Object.assign({}, p, { url: "https://k06439841-collab.github.io/CVKAREEM/" });
+            }
+            return p;
+        });
         return {
             customHome: Boolean(src.customHome),
             home: Object.assign({}, base.home, src.home || {}),
@@ -243,7 +249,7 @@ window.KH_CMS = (function () {
             customSkills: Boolean(src.customSkills),
             skills: Array.isArray(src.skills) && src.skills.length ? src.skills : base.skills,
             techStack: mergedTech,
-            projects: Array.isArray(src.projects) ? src.projects : base.projects,
+            projects: mergedProjects,
             cvMeta: mergedCvMeta
         };
     }
