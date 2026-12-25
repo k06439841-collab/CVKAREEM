@@ -1,4 +1,4 @@
-const CACHE_NAME = "kh-portfolio-v14";
+const CACHE_NAME = "kh-portfolio-v15";
 
 const CORE_ASSETS = [
     "./",
@@ -45,6 +45,24 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
     if (event.request.method !== "GET" || !event.request.url.startsWith(self.location.origin)) {
+        return;
+    }
+
+    const url = new URL(event.request.url);
+    const isDynamicData = url.pathname.endsWith("/cms-data.js") || url.pathname.endsWith("cms-data.js");
+
+    if (isDynamicData) {
+        event.respondWith(
+            fetch(event.request, { cache: "no-store" })
+                .then((networkResponse) => {
+                    if (networkResponse && networkResponse.ok) {
+                        const clone = networkResponse.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                    }
+                    return networkResponse;
+                })
+                .catch(() => caches.match(event.request))
+        );
         return;
     }
 

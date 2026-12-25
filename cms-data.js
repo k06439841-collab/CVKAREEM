@@ -2,29 +2,29 @@ window.KH_CMS_PUBLISHED = {
   "customHome": true,
   "home": {
     "name": "Kareem Hesham",
-    "roleEn": "Front-End & UI/UX Engineer",
-    "roleAr": "مهندس واجهات أمامية وتجربة مستخدم",
-    "subtitleEn": "Blending clean UI/UX design systems with responsive, interactive front-end engineering.",
-    "subtitleAr": "أدمج بين تصميم واجهات وتجربة المستخدم وبناء واجهات أمامية تفاعلية وسريعة."
+    "roleEn": "Full-Stack Developer",
+    "roleAr": "مطوّر ويب متكامل (Full-Stack)",
+    "subtitleEn": "Building complete, high-performance web applications from cinematic interfaces to scalable back-end systems.",
+    "subtitleAr": "أبني تطبيقات ويب متكاملة عالية الأداء من الواجهات السينمائية وحتى أنظمة الباك إند."
   },
-  "customJourney": false,
+  "customJourney": true,
   "aboutPhoto": "profile.jpg",
   "customAbout": true,
   "about": {
-    "role": "Front-End & UI/UX Engineer",
+    "role": "Full-Stack Developer",
     "location": "Sohag, Egypt",
     "availability": "Open for Freelance & Remote",
-    "p1": "I am Kareem Hesham, a passionate front-end developer specialized in creating cinematic and futuristic web experiences.",
-    "p2": "I focus on blending design, animation, and performance to build immersive digital interfaces that feel alive.",
-    "p3": "My goal is to turn simple ideas into powerful visual experiences that leave impact."
+    "p1": "I am Kareem Hesham, a passionate full-stack developer focused on building modern, responsive, and powerful web applications.",
+    "p2": "I enjoy working across both frontend and backend technologies, designing user interfaces, developing server-side logic, and managing databases to create seamless digital experiences.",
+    "p3": "My goal is to turn creative ideas into complete, scalable web applications through clean code, modern technologies, and continuous learning."
   },
-  "customStory": false,
+  "customStory": true,
   "story": {
-    "heading": "From Passion To Digital Art",
-    "p1": "Kareem Hesham started his journey with a simple curiosity about how websites were built. What began as late nights learning HTML and CSS quickly evolved into an obsession with cinematic web experiences.",
-    "p2": "Inspired by futuristic interfaces, Batman aesthetics and interactive storytelling, Kareem focused on building websites that feel alive instead of static pages.",
-    "p3": "Over time, he mastered front-end development, animation systems, responsive design and immersive UI experiences.",
-    "p4": "Today, Kareem creates futuristic interfaces that combine creativity, performance and visual identity into one premium experience."
+    "heading": "From Passion To Full-Stack Development",
+    "p1": "Kareem Hesham started his journey with a simple curiosity about how websites were built. What began as late nights learning HTML and CSS quickly evolved into a passion for creating modern digital experiences.",
+    "p2": "Inspired by futuristic interfaces, Batman aesthetics and interactive storytelling, Kareem focused on building websites that combine creativity, functionality and exceptional user experiences.",
+    "p3": "Over time, he expanded his skills beyond front-end development, exploring JavaScript, React, Next.js, backend technologies and database management to understand how complete web applications work.",
+    "p4": "Today, Kareem is working toward becoming a full-stack developer, combining front-end creativity with backend logic and database technologies to transform ideas into complete, powerful web applications."
   },
   "customSkills": true,
   "skills": [
@@ -117,6 +117,26 @@ window.KH_CMS_PUBLISHED = {
       "color": "#38bdf8",
       "autoColor": true,
       "fallbackIcon": "bi-code-slash"
+    },
+    {
+      "id": "ts_1798234881896",
+      "name": "supabase",
+      "category": "core",
+      "iconType": "simple",
+      "slug": "supabase",
+      "color": "#38bdf8",
+      "autoColor": true,
+      "fallbackIcon": "bi-code-slash"
+    },
+    {
+      "id": "ts_1798235056410",
+      "name": "Tailwind CSS",
+      "category": "core",
+      "iconType": "simple",
+      "slug": "tailwindcss",
+      "color": "#38bdf8",
+      "autoColor": true,
+      "fallbackIcon": "bi-code-slash"
     }
   ],
   "projects": [
@@ -154,11 +174,6 @@ window.KH_CMS_PUBLISHED = {
     "website": "k06439841-collab.github.io/CVKAREEM",
     "journey": [
       {
-        "year": "2023",
-        "text": "Started learning web development and UI design fundamentals.",
-        "textAr": "بدأت تعلم تطوير الويب وأساسيات تصميم الواجهات."
-      },
-      {
         "year": "2024",
         "text": "Built modern websites and improved cinematic animation skills.",
         "textAr": "بنيت مواقع حديثة وطوّرت مهارات الحركة السينمائية."
@@ -172,6 +187,11 @@ window.KH_CMS_PUBLISHED = {
         "year": "2026",
         "text": "Creating premium interactive web experiences with advanced visuals.",
         "textAr": "أصنع تجارب ويب تفاعلية متميزة بمرئيات متقدمة."
+      },
+      {
+        "year": "2027",
+        "text": "Mastering Backend Development & Database Technologies to Build Full-Stack Web Applications.",
+        "textAr": "تعلّمت صنع تطبيقات ويب متكاملة مع أنظمة الباك اند والداتابيز"
       }
     ]
   }
