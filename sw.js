@@ -1,4 +1,4 @@
-const CACHE_NAME = "kh-portfolio-v16";
+const CACHE_NAME = "kh-portfolio-v17";
 
 const CORE_ASSETS = [
     "./",

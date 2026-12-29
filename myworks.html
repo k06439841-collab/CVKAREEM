@@ -86,7 +86,10 @@
           grid.innerHTML = `<div class="col-12 text-center text-secondary py-5">${KH.currentLang === "ar" ? "لا توجد مشاريع مضافة بعد." : "No projects published yet."}</div>`;
           return;
         }
+        const isAr = KH.currentLang === "ar";
         grid.innerHTML = data.projects.map(p => {
+          const title = isAr ? (p.titleAr || p.title || "") : (p.title || p.titleAr || "");
+          const desc = isAr ? (p.descAr || p.desc || "") : (p.desc || p.descAr || "");
           const tagsHtml = (p.tags || []).map(t => `<span class="work-tag">${KH_CMS.escapeHtml(t)}</span>`).join("");
           const safeUrl = p.url || "#";
           const isExternal = /^https?:\/\//i.test(safeUrl);
@@ -94,11 +97,11 @@
             <div class="col-md-6 col-lg-4">
               <div class="work-card reveal active">
                 <div class="work-img-wrap">
-                  <img src="${p.image || "work-portfolio.jpeg"}" alt="${KH_CMS.escapeHtml(p.title)}" />
+                  <img src="${p.image || "work-portfolio.jpeg"}" alt="${KH_CMS.escapeHtml(title)}" />
                 </div>
                 <div class="content">
-                  <h5>${KH_CMS.escapeHtml(p.title)}</h5>
-                  <p>${KH_CMS.escapeHtml(p.desc || "")}</p>
+                  <h5>${KH_CMS.escapeHtml(title)}</h5>
+                  <p>${KH_CMS.escapeHtml(desc)}</p>
                   <div class="work-tags">${tagsHtml}</div>
                   <a href="${KH_CMS.escapeHtml(safeUrl)}" class="btn-view" ${isExternal ? 'target="_blank" rel="noopener"' : ""}>
                     <span>${label}</span>
