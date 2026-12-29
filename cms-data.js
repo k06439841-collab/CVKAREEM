@@ -141,6 +141,19 @@ window.KH_CMS_PUBLISHED = {
   ],
   "projects": [
     {
+      "id": "proj_modir_alterzi",
+      "title": "مدير الترزي",
+      "desc": "تطبيق متكامل لإدارة محلات التفصيل: طلبات الجلابية، ملفات ومقاسات وصور الزبائن، الإيصالات الفورية، التقارير، والعمل بدون إنترنت (PWA).",
+      "url": "https://k06439841-collab.github.io/modir-alterzi-up/",
+      "image": "work-modir-alterzi.jpg",
+      "tags": [
+        "PWA",
+        "JavaScript",
+        "IndexedDB",
+        "Supabase"
+      ]
+    },
+    {
       "id": "proj_1798220546933",
       "title": "Master plan",
       "desc": "تنظيم نظامك الغذائي ومواعيدك واهدافك",

@@ -1,4 +1,4 @@
-const CACHE_NAME = "kh-portfolio-v15";
+const CACHE_NAME = "kh-portfolio-v16";
 
 const CORE_ASSETS = [
     "./",
@@ -24,7 +24,8 @@ const CORE_ASSETS = [
     "./apple-touch-icon.png",
     "./batman-logo.svg",
     "./profile.jpg",
-    "./work-portfolio.jpeg"
+    "./work-portfolio.jpeg",
+    "./work-modir-alterzi.jpg"
 ];
 
 self.addEventListener("install", (event) => {
